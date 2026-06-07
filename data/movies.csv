@@ -1,0 +1,61 @@
+movieId,title,genres,year
+1,Toy Story,Animation|Children|Comedy,1995
+2,Jumanji,Adventure|Children|Fantasy,1995
+3,Heat,Action|Crime|Thriller,1995
+4,Seven,Mystery|Thriller,1995
+5,Usual Suspects,Crime|Mystery|Thriller,1995
+6,Braveheart,Action|Drama|War,1995
+7,Ace Ventura,Comedy,1994
+8,Four Rooms,Comedy|Thriller,1995
+9,GoodFellas,Crime|Drama,1990
+10,Pulp Fiction,Crime|Drama|Thriller,1994
+11,Shawshank Redemption,Crime|Drama,1994
+12,Forrest Gump,Comedy|Drama|Romance,1994
+13,Silence of the Lambs,Crime|Horror|Thriller,1991
+14,Schindler's List,Drama|War,1993
+15,The Lion King,Animation|Children|Drama|Musical,1994
+16,Die Hard,Action|Adventure|Thriller,1988
+17,Terminator 2,Action|Sci-Fi,1991
+18,Aliens,Action|Adventure|Sci-Fi|Thriller,1986
+19,The Matrix,Action|Sci-Fi|Thriller,1999
+20,Fight Club,Action|Crime|Drama|Thriller,1999
+21,American Beauty,Drama|Romance,1999
+22,The Sixth Sense,Drama|Horror|Mystery,1999
+23,Gladiator,Action|Adventure|Drama,2000
+24,Memento,Mystery|Thriller,2000
+25,A Beautiful Mind,Drama|Romance,2001
+26,Lord of the Rings: FOTR,Adventure|Fantasy,2001
+27,Spider-Man,Action|Adventure|Sci-Fi,2002
+28,The Dark Knight,Action|Crime|Drama|Thriller,2008
+29,Inception,Action|Adventure|Sci-Fi|Thriller,2010
+30,The Social Network,Drama,2010
+31,Interstellar,Sci-Fi|Drama|Adventure,2014
+32,The Wolf of Wall Street,Biography|Comedy|Crime|Drama,2013
+33,Gone Girl,Drama|Mystery|Thriller,2014
+34,Mad Max: Fury Road,Action|Adventure|Sci-Fi,2015
+35,The Revenant,Action|Adventure|Drama,2015
+36,La La Land,Comedy|Drama|Musical|Romance,2016
+37,Moonlight,Drama|Romance,2016
+38,Get Out,Horror|Mystery|Thriller,2017
+39,Dunkirk,Action|Drama|History|War,2017
+40,Blade Runner 2049,Sci-Fi|Drama|Mystery,2017
+41,Avengers: Infinity War,Action|Adventure|Sci-Fi,2018
+42,A Quiet Place,Drama|Horror|Sci-Fi|Thriller,2018
+43,Roma,Drama,2018
+44,Joker,Crime|Drama|Thriller,2019
+45,Parasite,Comedy|Drama|Thriller,2019
+46,1917,Drama|War,2019
+47,Knives Out,Comedy|Crime|Drama|Mystery,2019
+48,Tenet,Action|Sci-Fi|Thriller,2020
+49,Nomadland,Drama,2020
+50,Dune,Adventure|Drama|Sci-Fi,2021
+51,The Power of the Dog,Drama|Western,2021
+52,Everything Everywhere,Action|Adventure|Comedy|Sci-Fi,2022
+53,The Banshees of Inisherin,Comedy|Drama,2022
+54,Oppenheimer,Biography|Drama|History,2023
+55,Barbie,Adventure|Comedy|Fantasy,2023
+56,Poor Things,Comedy|Drama|Romance|Sci-Fi,2023
+57,Past Lives,Drama|Romance,2023
+58,Killers of the Flower Moon,Crime|Drama|History|Western,2023
+59,Mission Impossible 7,Action|Adventure|Thriller,2023
+60,John Wick 4,Action|Crime|Thriller,2023

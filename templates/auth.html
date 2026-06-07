@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineMatch — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#0a0a0f;--card:#12121a;--border:#1e1e2e;--pink:#ff2d78;--cyan:#00e5ff;--yellow:#ffe600;--purple:#a855f7;--green:#00ff9d;--text:#f0f0f5;--muted:#6b6b8a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+    body::before{content:'';position:fixed;width:600px;height:600px;background:radial-gradient(circle,rgba(255,45,120,.15) 0%,transparent 70%);top:-200px;left:-200px;border-radius:50%;animation:drift 10s ease-in-out infinite alternate;pointer-events:none;}
+    body::after{content:'';position:fixed;width:500px;height:500px;background:radial-gradient(circle,rgba(0,229,255,.10) 0%,transparent 70%);bottom:-150px;right:-150px;border-radius:50%;animation:drift 13s ease-in-out infinite alternate-reverse;pointer-events:none;}
+    @keyframes drift{from{transform:translate(0,0);}to{transform:translate(40px,30px);}}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+    .logo{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:3px;background:linear-gradient(90deg,var(--pink),var(--cyan),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:6px;text-align:center;}
+    .sub{color:var(--muted);font-size:.85rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:36px;text-align:center;}
+
+    .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:36px 40px;width:100%;max-width:420px;animation:fadeUp .4s ease;position:relative;z-index:10;}
+
+    .tabs{display:flex;gap:0;margin-bottom:28px;border:1px solid var(--border);border-radius:50px;overflow:hidden;}
+    .tab{flex:1;padding:11px;text-align:center;font-weight:800;font-size:.9rem;cursor:pointer;transition:all .2s;color:var(--muted);background:transparent;border:none;font-family:'Nunito',sans-serif;}
+    .tab.active{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;}
+
+    .form-group{margin-bottom:18px;}
+    label{display:block;font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;}
+    input[type=text],input[type=password]{width:100%;padding:13px 18px;border-radius:12px;border:2px solid var(--border);background:#0a0a0f;color:var(--text);font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;outline:none;transition:border-color .2s,box-shadow .2s;}
+    input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,45,120,.12);}
+    input::placeholder{color:var(--muted);}
+
+    .btn-submit{width:100%;padding:14px;border-radius:50px;border:none;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;margin-top:6px;transition:transform .15s,box-shadow .15s;}
+    .btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,45,120,.4);}
+
+    .msg{padding:12px 16px;border-radius:10px;font-size:.88rem;font-weight:700;margin-bottom:16px;display:none;}
+    .msg.error{background:rgba(255,45,120,.12);border:1px solid rgba(255,45,120,.3);color:var(--pink);}
+    .msg.success{background:rgba(0,255,157,.10);border:1px solid rgba(0,255,157,.3);color:var(--green);}
+
+    .back{display:block;text-align:center;margin-top:20px;color:var(--muted);font-size:.82rem;font-weight:700;text-decoration:none;transition:color .2s;}
+    .back:hover{color:var(--cyan);}
+  </style>
+</head>
+<body>
+  <div class="logo">CineMatch</div>
+  <div class="sub">🎬 Your AI Movie Companion</div>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Login</button>
+      <button class="tab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+
+    <div id="msg" class="msg"></div>
+
+    <div id="loginForm">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="apna username likho"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••"/>
+      </div>
+      <button class="btn-submit" onclick="doLogin()">Login Karo →</button>
+    </div>
+
+    <div id="signupForm" style="display:none">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="signupUser" placeholder="naya username chuno"/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signupPass" placeholder="••••••• (min 6 chars)"/>
+      </div>
+      <button class="btn-submit" onclick="doSignup()">Account Banao →</button>
+    </div>
+  </div>
+
+  <a href="/" class="back">← Wapas jao bina login ke</a>
+
+  <script>
+    function switchTab(t) {
+      document.querySelectorAll('.tab').forEach((el,i) => el.classList.toggle('active', (i===0&&t==='login')||(i===1&&t==='signup')));
+      document.getElementById('loginForm').style.display  = t==='login'  ? '' : 'none';
+      document.getElementById('signupForm').style.display = t==='signup' ? '' : 'none';
+      showMsg('','');
+    }
+
+    function showMsg(text, type) {
+      const el = document.getElementById('msg');
+      el.textContent = text;
+      el.className = 'msg ' + type;
+      el.style.display = text ? 'block' : 'none';
+    }
+
+    async function doLogin() {
+      const username = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value.trim();
+      const res  = await fetch('/api/login', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+      const data = await res.json();
+      if (!res.ok) { showMsg(data.error, 'error'); return; }
+      showMsg(data.message, 'success');
+      setTimeout(() => window.location.href = '/', 800);
+    }
+
+    async function doSignup() {
+      const username = document.getElementById('signupUser').value.trim();
+      const password = document.getElementById('signupPass').value.trim();
+      const res  = await fetch('/api/signup', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+      const data = await res.json();
+      if (!res.ok) { showMsg(data.error, 'error'); return; }
+      showMsg(data.message, 'success');
+      setTimeout(() => window.location.href = '/', 800);
+    }
+
+    // Enter key support
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      if (document.getElementById('loginForm').style.display !== 'none') doLogin();
+      else doSignup();
+    });
+  </script>
+</body>
+</html>

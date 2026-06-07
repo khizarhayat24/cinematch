@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineMatch — Public Lists</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#0a0a0f;--card:#12121a;--border:#1e1e2e;--pink:#ff2d78;--cyan:#00e5ff;--yellow:#ffe600;--purple:#a855f7;--green:#00ff9d;--text:#f0f0f5;--muted:#6b6b8a;--radius:16px;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+    @keyframes spin{to{transform:rotate(360deg);}}
+
+    header{padding:22px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+    .logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:2px;background:linear-gradient(90deg,var(--pink),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none;}
+    .nav{display:flex;gap:12px;align-items:center;}
+    .nav a{color:var(--muted);font-weight:700;font-size:.85rem;text-decoration:none;transition:color .2s;}
+    .nav a:hover{color:var(--cyan);}
+    .btn{padding:9px 20px;border-radius:50px;border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:.85rem;cursor:pointer;transition:all .2s;}
+    .btn-primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,45,120,.35);}
+    .btn-outline{background:transparent;border:2px solid var(--border);color:var(--muted);}
+
+    .page{max-width:1100px;margin:0 auto;padding:40px;}
+    .page-title{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;letter-spacing:2px;margin-bottom:6px;}
+    .page-sub{color:var(--muted);font-size:.9rem;font-weight:600;margin-bottom:30px;}
+
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+    .chip{padding:7px 16px;border-radius:50px;border:2px solid var(--border);background:transparent;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700;font-size:.78rem;cursor:pointer;transition:all .2s;}
+    .chip.active,.chip:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.08);}
+
+    .lists-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;}
+    .list-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;animation:fadeUp .4s ease both;transition:border-color .25s,transform .25s;}
+    .list-card:hover{border-color:var(--pink);transform:translateY(-4px);}
+
+    .list-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;}
+    .list-name{font-weight:800;font-size:1.05rem;}
+    .list-user{font-size:.75rem;color:var(--cyan);font-weight:700;background:rgba(0,229,255,.08);padding:3px 10px;border-radius:50px;}
+    .list-desc{color:var(--muted);font-size:.82rem;font-weight:600;margin-bottom:14px;min-height:18px;}
+
+    .movie-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;min-height:26px;}
+    .movie-chip{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:50px;padding:4px 11px;font-size:.72rem;font-weight:700;color:var(--muted);}
+
+    .list-footer{display:flex;align-items:center;justify-content:space-between;}
+    .list-count{font-size:.78rem;color:var(--muted);font-weight:700;}
+    .list-date{font-size:.72rem;color:var(--muted);font-weight:600;}
+
+    .rec-btn{padding:7px 16px;border-radius:50px;border:1px solid var(--border);background:transparent;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700;font-size:.78rem;cursor:pointer;transition:all .2s;}
+    .rec-btn:hover{border-color:var(--purple);color:var(--purple);background:rgba(168,85,247,.08);}
+
+    /* Rec modal */
+    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px;}
+    .modal-overlay.open{display:flex;}
+    .modal{background:var(--card);border:1px solid var(--border);border-radius:20px;width:100%;max-width:820px;max-height:88vh;overflow-y:auto;animation:fadeUp .3s ease;}
+    .modal-header{padding:22px 26px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+    .modal-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;}
+    .modal-sub{font-size:.78rem;color:var(--muted);margin-top:2px;}
+    .close-btn{background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;transition:all .2s;}
+    .close-btn:hover{border-color:var(--pink);color:var(--pink);}
+    .modal-body{padding:22px 26px;}
+    .rec-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;}
+    .rec-card{background:#0a0a0f;border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:transform .2s,border-color .2s;}
+    .rec-card:hover{transform:translateY(-4px);border-color:var(--cyan);}
+    .rec-poster{height:110px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;}
+    .rec-body{padding:10px 12px;}
+    .rec-title{font-weight:800;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px;}
+    .rec-meta{display:flex;justify-content:space-between;}
+    .rec-year{font-size:.7rem;color:var(--muted);font-weight:600;}
+    .rec-rating{font-size:.72rem;color:var(--yellow);font-weight:800;}
+    .loader{text-align:center;padding:36px;}
+    .spinner{display:inline-block;width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--pink);border-radius:50%;animation:spin .8s linear infinite;}
+
+    .empty{text-align:center;padding:60px 20px;color:var(--muted);}
+    .empty span{font-size:3rem;display:block;margin-bottom:12px;}
+  </style>
+</head>
+<body>
+<header>
+  <a href="/" class="logo">CineMatch</a>
+  <div class="nav">
+    <a href="/">🏠 Home</a>
+    <a href="/profile">👤 My Profile</a>
+  </div>
+</header>
+
+<div class="page">
+  <div class="page-title">🌐 Public Watchlists</div>
+  <div class="page-sub">Dusre users ki movie lists — genre ke basis pe similar movies bhi dekho!</div>
+
+  <div class="filters" id="genreFilters">
+    <button class="chip active" onclick="filterLists(this,'')">All</button>
+    {% for g in ['Action','Sci-Fi','Crime','Drama','Thriller','Horror','Comedy','Romance','Animation'] %}
+    <button class="chip" onclick="filterLists(this,'{{ g }}')">{{ g }}</button>
+    {% endfor %}
+  </div>
+
+  {% if lists %}
+  <div class="lists-grid" id="listsGrid">
+    {% for wl in lists %}
+    <div class="list-card" data-genres="{{ wl.movies | map(attribute='genres') | join(' ') }}" style="animation-delay:{{ loop.index0 * 0.05 }}s">
+      <div class="list-header">
+        <div class="list-name">{{ wl.name }}</div>
+        <span class="list-user">@{{ wl.username }}</span>
+      </div>
+      <div class="list-desc">{{ wl.description or '' }}</div>
+      <div class="movie-chips">
+        {% for m in wl.movies[:5] %}
+        <span class="movie-chip">{{ m.emoji }} {{ m.title }}</span>
+        {% endfor %}
+        {% if wl.count > 5 %}<span class="movie-chip">+{{ wl.count - 5 }}</span>{% endif %}
+      </div>
+      <div class="list-footer">
+        <span class="list-count">🎬 {{ wl.count }} movies</span>
+        <button class="rec-btn" onclick="getRecsForList({{ wl.movies | tojson }}, '{{ wl.name }}')">
+          ✨ Similar Movies
+        </button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty"><span>📋</span>Abhi koi public list nahi hai!</div>
+  {% endif %}
+</div>
+
+<!-- Similar Movies Modal -->
+<div class="modal-overlay" id="recModal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="recModalTitle">Similar Movies</div>
+        <div class="modal-sub" id="recModalSub"></div>
+      </div>
+      <button class="close-btn" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="loader" id="recLoader"><div class="spinner"></div></div>
+      <div class="rec-grid" id="recGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function filterLists(btn, genre) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.list-card').forEach(card => {
+      const genres = card.dataset.genres || '';
+      card.style.display = (!genre || genres.toLowerCase().includes(genre.toLowerCase())) ? '' : 'none';
+    });
+  }
+
+  async function getRecsForList(movies, listName) {
+    if (!movies.length) return;
+    document.getElementById('recModalTitle').textContent = `Similar to: ${listName}`;
+    document.getElementById('recModalSub').textContent   = `${movies.length} movies ke basis pe AI recommendations...`;
+    document.getElementById('recGrid').innerHTML = '';
+    document.getElementById('recLoader').style.display = 'block';
+    document.getElementById('recModal').classList.add('open');
+
+    // Get recommendations for each movie, collect unique results
+    const seen = new Set();
+    const all  = [];
+    for (const m of movies.slice(0, 4)) {
+      try {
+        const r    = await fetch(`/api/recommend?title=${encodeURIComponent(m.title)}`);
+        const data = await r.json();
+        if (data.recommendations) {
+          for (const rec of data.recommendations) {
+            if (!seen.has(rec.id) && !movies.find(x => x.movie_id === rec.id)) {
+              seen.add(rec.id);
+              all.push(rec);
+            }
+          }
+        }
+      } catch(e) {}
+    }
+
+    // Sort by score
+    all.sort((a,b) => (b.score||0) - (a.score||0));
+    const top = all.slice(0, 12);
+
+    document.getElementById('recLoader').style.display = 'none';
+    document.getElementById('recModalSub').textContent = `${top.length} AI recommendations — is list jaisi movies`;
+
+    if (!top.length) {
+      document.getElementById('recGrid').innerHTML = '<p style="color:var(--muted)">Recommendations nahi mili bhai!</p>';
+      return;
+    }
+
+    document.getElementById('recGrid').innerHTML = top.map((m,i) => `
+      <div class="rec-card" style="animation-delay:${i*.05}s">
+        <div class="rec-poster" style="background:linear-gradient(135deg,${m.color}22,${m.color}44);">${m.emoji}</div>
+        <div class="rec-body">
+          <div class="rec-title">${m.title}</div>
+          <div class="rec-meta">
+            <span class="rec-year">📅 ${m.year}</span>
+            <span class="rec-rating">★ ${m.avg_rating}</span>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function closeModal(e)   { if(e.target===document.getElementById('recModal')) closeModalDirect(); }
+  function closeModalDirect() { document.getElementById('recModal').classList.remove('open'); }
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeModalDirect(); });
+</script>
+</body>
+</html>

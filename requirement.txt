@@ -1,0 +1,11 @@
+flask
+flask-sqlalchemy
+flask-login
+flask-bcrypt
+psycopg2-binary
+python-dotenv
+pandas
+scikit-learn
+numpy
+psycopg[binary]
+gunicorn
