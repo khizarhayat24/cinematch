@@ -112,13 +112,13 @@
         <span class="badge {{ 'badge-public' if wl.is_public else 'badge-private' }}">
           {{ '🌐 Public' if wl.is_public else '🔒 Private' }}
         </span>
-        <span class="list-count">{{ wl.count }} movies</span>
+        <span class="list-count">{{ wl.items|length }} movies</span>
       </div>
       <div class="movie-chips">
         {% for item in wl.items[:5] %}
         <span class="movie-chip">{{ item.emoji }} {{ item.movie_title }}</span>
         {% endfor %}
-        {% if wl.count > 5 %}<span class="movie-chip">+{{ wl.count - 5 }} more</span>{% endif %}
+        {% if wl.items|length > 5 %}<span class="movie-chip">+{{ wl.items|length - 5 }} more</span>{% endif %}
       </div>
       <div class="list-actions">
         <button class="btn-danger" onclick="deleteList({{ wl.id }}, this)">🗑 Delete</button>
